@@ -83,7 +83,7 @@ This check uses MuJoCo's renderer, so single camera episodes can differ from our
 | Entry | What went wrong | Before | After |
 | --- | --- | ---: | ---: |
 | [zhao](https://github.com/HaochenZhao/myjepa) `e95d4ab` | A 1.4 mm wrist offset was missing from the angle limit check, an arm could cross the other to reach a far letter, and the wrist unwound fully before each second look | 0 / 20 known failures | 20 / 20 |
-| [zhiyao](https://github.com/ZhiyaoWen999/intact-zero-5kb) `0df5431` | The gripper brushed the letter E while backing away (letter-order test) | 378 / 384 | 384 / 384 |
+| [zhiyao](https://github.com/ZhiyaoWen999/intact-zero-5kb) `0df5431` | The gripper brushed the letter E while backing away (letter-order test) | 378 / 384 | 384 / 384, then 7,200 / 7,200 in 300 new batches |
 | [gao](https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa) | MuJoCo 3.3.7 sometimes reports a false 48 mm contact between the closed lid and the case, which throws the lid open | 3,936 / 4,000 earbud episodes | 4,000 / 4,000 with MuJoCo 4.2.0 |
 
 The gao fix changes the simulator version, not the program, so it shows the entry was scored too low rather than improved.
