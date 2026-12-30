@@ -1,6 +1,6 @@
 # Two-arm robot tasks without neural nets
 
-Homework for [Jiayi Weng's challenge](https://x.com/Trinkle23897/status/2137792253796175998): spell JEPA, turn a cube layer, put two markers in a cup, put an earbud in its case and close the lid, and spell JEPA again after a hand moves the letters. Each program is one Python file that needs only NumPy. AI wrote and revised the code. At run time there is no neural network, gradient or demonstration data.
+Homework for [Jiayi Weng's challenge](https://x.com/Trinkle23897/status/2137792253796175998): spell JEPA, turn a cube layer, put two markers in a cup, put an earbud in its case and close the lid, and spell JEPA again after a hand moves the letters. Each five-task program is one Python file that needs only NumPy. AI wrote and revised the code. At run time there is no neural network, gradient or demonstration data.
 
 中文：五个双臂任务，单个 Python 文件，只看画面，不告诉它是哪个任务。下面有成绩、没做好的地方和复考命令。
 
@@ -22,7 +22,7 @@ Read the comparison with these in mind:
 
 - **Reliability on the original range is a tie.** One failure in 2,500 separates nothing.
 - **Size depends on the wrapper.** Our files store compressed bytes directly in Latin-1 source. Brian's file in the same wrapper is 2,009 bytes, so `small.py` is 182 bytes smaller, not 438.
-- **999 bytes is smaller still.** [@cheng_zhenglin's program](https://x.com/cheng_zhenglin/status/2137841881212150237) uses helper functions outside the file for inverse kinematics, point clouds and motion. Ours are inside, so the two counts measure different things.
+- **999 bytes is smaller still.** [@cheng_zhenglin's program](https://x.com/cheng_zhenglin/status/2137841881212150237) uses helper functions outside the file for inverse kinematics, point clouds and motion. Ours are inside, so the two counts measure different things. Our own 981-byte file, below, is told the task and the object poses.
 - **Speed.** `robust.py` has the lower mean on all five tasks, and 18% less total time. About one cube start in six needs a hand-over first and takes 18 to 21 seconds, longer than Brian's. `small.py` is slower than Brian's on every task.
 - **Joint speed.** The simulator does not limit it. We kept commanded speed under the PiPER manual's limits (180, 195, 180, 225, 225, 225 °/s). Brian's peaks at 194 °/s on joints 1 and 3.
 
@@ -35,6 +35,20 @@ python check.py small -n 20 -j 4
 ```
 
 `check.py` downloads his repository at a fixed commit and draws new seeds. For wider starts it applies [a patch that only changes the start ranges](patches/brian-wider-range.patch).
+
+## 981 bytes when the poses are given
+
+`five/given_poses.py` is 981 bytes (1,480 unpacked) with inverse kinematics inside. It does not look at images. [Copula Lab's simulator](https://github.com/copula-lab/intact-zero-hl) gives it the task name, object poses and goals. It passed 500/500 in all ten cells: five tasks, each from standard starts and with every loose item moved another 5 mm. Commanded joint speed stays under the PiPER limits.
+
+- That simulator's earbud task ends when the earbud is seated. The lid does not have to close.
+- It is tuned for the word JEPA. ROBOT and HELLO passed 10/10 each, PYTHON 5/10 and BANANA 4/10.
+- In development one shifted cube start in 400 failed, and we did not fix it.
+
+```bash
+git clone https://github.com/copula-lab/intact-zero-hl && cd intact-zero-hl && git checkout 220c9d7
+cp ../five/given_poses.py sim/policy.py
+python eval/shifted.py --out ../shifted --trials 40 --mm 5   # --mm 0 for standard starts
+```
 
 ## The same tasks while objects are pushed
 
@@ -64,12 +78,15 @@ python push_check.py camera
 
 This check uses MuJoCo's renderer, so single camera episodes can differ from ours.
 
-## Patches for two other entries
+## Fixes for three other entries
 
 | Entry | What went wrong | Before | After |
 | --- | --- | ---: | ---: |
 | [zhao](https://github.com/HaochenZhao/myjepa) `e95d4ab` | A 1.4 mm wrist offset was missing from the angle limit check, an arm could cross the other to reach a far letter, and the wrist unwound fully before each second look | 0 / 20 known failures | 20 / 20 |
 | [zhiyao](https://github.com/ZhiyaoWen999/intact-zero-5kb) `0df5431` | The gripper brushed the letter E while backing away (letter-order test) | 378 / 384 | 384 / 384 |
+| [gao](https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa) | MuJoCo 3.3.7 sometimes reports a false 48 mm contact between the closed lid and the case, which throws the lid open | 3,936 / 4,000 earbud episodes | 4,000 / 4,000 with MuJoCo 4.2.0 |
+
+The gao fix changes the simulator version, not the program, so it shows the entry was scored too low rather than improved.
 
 On 2,500 new episodes zhao's program went from 2,497 to 2,500, which is too close to call. One repaired episode finishes 0.08 s before the time limit. Apply `zhao-wrist`, `zhao-near`, then `zhao-park` with `git apply`.
 
@@ -78,4 +95,4 @@ On 2,500 new episodes zhao's program went from 2,497 to 2,500, which is too clos
 - `five/*_src.py`, `push/*_src.py`: the unpacked programs. `robust_src.py` has longer names and comments.
 - `results/`: every episode, including failures, and the sealed seed lists.
 
-Thanks to Jiayi Weng for the challenge, Brian Muen for the simulator and the cube and camera geometry ideas, [Yipeng Gao](https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa) for letter-shape ideas, shuai for the CPU runner and grasp ideas ([MIT notice](push/LICENSE.shuai)), and rippuzzle for 11M-ACT. Their code is not copied here. MIT licence.
+Thanks to Jiayi Weng for the challenge, Brian Muen for the simulator and the cube and camera geometry ideas, [Yipeng Gao](https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa) for letter-shape ideas, Copula Lab and [PzMNo1](https://github.com/PzMNo1/solved-jepa-4plus1-hl) for the pose-input interface and arm constants ([MIT notices](five/THIRD_PARTY.txt)), shuai for the CPU runner and grasp ideas ([MIT notice](push/LICENSE.shuai)), and rippuzzle for 11M-ACT. Their code is not copied here. MIT licence.
