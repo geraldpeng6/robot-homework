@@ -1,0 +1,81 @@
+# Two-arm robot tasks without neural nets
+
+Homework for [Jiayi Weng's challenge](https://x.com/Trinkle23897/status/2137792253796175998): spell JEPA, turn a cube layer, put two markers in a cup, put an earbud in its case and close the lid, and spell JEPA again after a hand moves the letters. Each program is one Python file that needs only NumPy. AI wrote and revised the code. At run time there is no neural network, gradient or demonstration data.
+
+中文：五个双臂任务，单个 Python 文件，只看画面，不告诉它是哪个任务。下面有成绩、没做好的地方和复考命令。
+
+## Five tasks from camera images
+
+The programs see three 320×240 images on request. They are not told which task is running.
+
+| File | Bytes | Unpacked | Start range | Passed | Mean seconds per task |
+| --- | ---: | ---: | --- | ---: | --- |
+| `five/robust.py` | 2,862 | 6,571 | original, ±37° | 2,499 / 2,500 | 27.0, 21.8, 13.3, 11.0, 9.5 |
+| | | | any angle, ±180° | 2,500 / 2,500 | 27.1, 21.9, 12.7, 11.9, 9.8 |
+| | | | ±180° and 5 mm wider | 2,500 / 2,500 | 27.3, 21.8, 12.8, 11.9, 9.8 |
+| `five/small.py` | 1,827 | 3,711 | original, ±37° | 2,500 / 2,500 | 42.7, 35.1, 17.4, 15.2, 13.6 |
+| [Brian Muen's](https://github.com/brian-muen/2265), same episodes | 2,265 | 4,050 | original, ±37° | 2,499 / 2,500 | 33.3, 26.1, 14.6, 14.0, 12.7 |
+
+The last column lists disturbed letters, letters, cube, earbud, markers. Every row has 500 episodes per task. 500/500 means at least 99.40% with 95% confidence, and 499/500 means at least 99.05%. The files were frozen before the seeds were drawn. Every episode is in [`results/five`](results/five).
+
+Read the comparison with these in mind:
+
+- **Reliability on the original range is a tie.** One failure in 2,500 separates nothing.
+- **Size depends on the wrapper.** Our files store compressed bytes directly in Latin-1 source. Brian's file in the same wrapper is 2,009 bytes, so `small.py` is 182 bytes smaller, not 438.
+- **999 bytes is smaller still.** [@cheng_zhenglin's program](https://x.com/cheng_zhenglin/status/2137841881212150237) uses helper functions outside the file for inverse kinematics, point clouds and motion. Ours are inside, so the two counts measure different things.
+- **Speed.** `robust.py` has the lower mean on all five tasks, and 18% less total time. About one cube start in six needs a hand-over first and takes 18 to 21 seconds, longer than Brian's. `small.py` is slower than Brian's on every task.
+- **Joint speed.** The simulator does not limit it. We kept commanded speed under the PiPER manual's limits (180, 195, 180, 225, 225, 225 °/s). Brian's peaks at 194 °/s on joints 1 and 3.
+
+The simulator is Brian's reconstruction, not the original robot setup, and nothing here has run on hardware.
+
+```bash
+pip install numpy mujoco==4.2.0
+python check.py robust --angle 180 --extra 5 -n 20 -j 4
+python check.py small -n 20 -j 4
+```
+
+`check.py` downloads his repository at a fixed commit and draws new seeds. For wider starts it applies [a patch that only changes the start ranges](patches/brian-wider-range.patch).
+
+## The same tasks while objects are pushed
+
+[11M-ACT](https://github.com/rippuzzle/11M-ACT) trained an 11-million-parameter network for four tasks and tests it while objects are pushed. We ran its published single-task weights and `push/camera.py` (3,958 bytes) on the same 2,400 new cases, with its original renderer.
+
+| 200 cases per cell | No push, ours : network | Light push | Hard push |
+| --- | ---: | ---: | ---: |
+| Letters | 199 : 149 | 151 : 87 | 118 : 17 |
+| Cube | 200 : 199 | 199 : 73 | 118 : 6 |
+| Markers | 198 : 97 | 176 : 60 | 178 : 33 |
+| Earbud | 198 : 110 | 111 : 76 | 198 : 91 |
+| **All, out of 800** | **795 : 555** | **637 : 296** | **612 : 147** |
+
+- **The inputs are not equal.** Both see three 160×120 images and the joint angles. Ours is also told the task and the robot's dimensions.
+- **Weak spots:** hard pushes on letters and the cube (59%) and light pushes on the earbud (56%).
+- On the 960 public cases `camera.py` passed 824. It beat the best published or rerun network score in 11 of 12 cells and tied the other.
+- The new cases recombine the published pushes with new directions, strengths and times. They are not a new kind of push.
+- The authors' multi-task network scores higher on the public cases than the single-task ones. We did not fully reproduce it, so it is not in this table.
+
+`push/pose.py` (2,545 bytes) reads object poses instead of images. It passed 880/960 public cases and 2,206/2,400 new ones. [shuai's pose program](https://github.com/koriyoshi2041/heuristic-learning-experiments) passed 1,791 of the same 2,400.
+
+```bash
+pip install numpy scipy opencv-python-headless mujoco==4.2.0
+python push_check.py pose
+python push_check.py camera
+```
+
+This check uses MuJoCo's renderer, so single camera episodes can differ from ours.
+
+## Patches for two other entries
+
+| Entry | What went wrong | Before | After |
+| --- | --- | ---: | ---: |
+| [zhao](https://github.com/HaochenZhao/myjepa) `e95d4ab` | A 1.4 mm wrist offset was missing from the angle limit check, an arm could cross the other to reach a far letter, and the wrist unwound fully before each second look | 0 / 20 known failures | 20 / 20 |
+| [zhiyao](https://github.com/ZhiyaoWen999/intact-zero-5kb) `0df5431` | The gripper brushed the letter E while backing away (letter-order test) | 378 / 384 | 384 / 384 |
+
+On 2,500 new episodes zhao's program went from 2,497 to 2,500, which is too close to call. One repaired episode finishes 0.08 s before the time limit. Apply `zhao-wrist`, `zhao-near`, then `zhao-park` with `git apply`.
+
+## Files
+
+- `five/*_src.py`, `push/*_src.py`: the unpacked programs. `robust_src.py` has longer names and comments.
+- `results/`: every episode, including failures, and the sealed seed lists.
+
+Thanks to Jiayi Weng for the challenge, Brian Muen for the simulator and the cube and camera geometry ideas, [Yipeng Gao](https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa) for letter-shape ideas, shuai for the CPU runner and grasp ideas ([MIT notice](push/LICENSE.shuai)), and rippuzzle for 11M-ACT. Their code is not copied here. MIT licence.

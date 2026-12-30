@@ -1,0 +1,30 @@
+diff --git a/rgb/policy.py b/rgb/policy.py
+index 04652cb..c18664d 100644
+--- a/rgb/policy.py
++++ b/rgb/policy.py
+@@ -30,6 +30,10 @@ def play(task):
+     yield from path(0,(*p,20.6,25,40),(*p,20.6,34),(*p,170,34),home[0])
+     return
+ 
++  def rest(p,a):
++    c,_,*e=home[i]
++    return c,az(c)-(az(p)-a)/2,*e
++
+   x,t=goal
+   pen=task=='marker'
+   row=task=='jepa'
+@@ -52,12 +56,12 @@ def play(task):
+       if not row:break
+       for _ in range(7):yield tuple(u)
+       if present((yield f'wrist{i}'),j):break
+-      yield from path(i,(*P,170,g),home[i])
++      yield from path(i,(*P,170,g),rest(*P))
+       items[j]=letter((yield 'top'),j)
+     else:raise ValueError('lost grasp')
+     n=max(140,ceil(105*abs(b-a))) if pen else 64
+     yield from path(i,(*P,z,g,18),(*P,z,w),(*P,h,w,48),(*Q,h,w,n),(*Q,z+64,w,40),
+-      (*Q,z+.6,w,36),(*Q,z+.6,g,22 if pen else 10),(*Q,h,g,44),home[i])
++      (*Q,z+.6,w,36),(*Q,z+.6,g,22 if pen else 10),(*Q,h,g,44),rest(*Q) if row and j>2 else home[i])
+   if task=='buds':
+     a=1j*exp(1j*t)
+     p=x+60*a,t

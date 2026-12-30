@@ -1,0 +1,14 @@
+diff --git a/policy_arms.py b/policy_arms.py
+index b8daa35..5da407a 100644
+--- a/policy_arms.py
++++ b/policy_arms.py
+@@ -86,7 +86,8 @@ def run(task,look,act):
+    go(B(y,.04,0,0),55,12)
+    go(B(y,.004,0,0),22,8)
+    go(B(y,.004,0,.012),9,6)
+-   go(home,25,6)
++   go(B(y,.025,0,.012),8,0)
++   go(home,20,3)
+  if task=='marker':
+   ms=pts(look())
+   for j in range(2):

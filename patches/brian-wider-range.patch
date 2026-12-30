@@ -1,0 +1,22 @@
+--- a/benchmark/scene.py
++++ b/benchmark/scene.py
+@@ -15,0 +16,2 @@
++ANGLE = pi
++EXTRA = 0
+@@ -36 +38 @@
+-        return complex(*o[k]) * scale
++        return complex(*o[k]) * (scale + EXTRA)
+@@ -39 +41 @@
+-        return rng.uniform(-0.65, 0.65)
++        return rng.uniform(-ANGLE, ANGLE)
+@@ -49 +51 @@
+-            "red": (190 - 20j + complex(rng.uniform(-45, 45), rng.uniform(-45, 45)), yaw()),
++            "red": (190 - 20j + complex(rng.uniform(-45-EXTRA, 45+EXTRA), rng.uniform(-45-EXTRA, 45+EXTRA)), yaw()),
+@@ -189,2 +191,2 @@
+-            x0 = self.poses[n][0].real - 24 * self.initial_x
+-            to = x0 + 80j + 24 * complex(*self.shift["new_offset"])
++            x0 = self.poses[n][0].real - (24+EXTRA) * self.initial_x
++            to = x0 + 80j + (24+EXTRA) * complex(*self.shift["new_offset"])
+@@ -215 +217 @@
+-        self.carry = dict(name=n, to=to, yaw=self.rng.uniform(-0.65, 0.65), start=self.steps, grab=None)
++        self.carry = dict(name=n, to=to, yaw=self.rng.uniform(-ANGLE, ANGLE), start=self.steps, grab=None)

@@ -1,0 +1,26 @@
+{
+ "policy": {
+  "wending": {
+   "sha": "1de2167cac72ecf3bd4d90009ce6eaccdeeb5fd2b9387720eed71248c8182d23",
+   "bytes": 2862
+  },
+  "zuixiao": {
+   "sha": "ca5ff64d1abee98a46ec3494770679274a78690bc546c7743df724a222765e29",
+   "bytes": 1827
+  },
+  "brian": {
+   "sha": "1b7a4cec222f6214609ee88d492c8381392ce94ec736ce7fc99941807ad28b8e",
+   "bytes": 2265
+  }
+ },
+ "files": {
+  "final.py": "d509e5aeba845deb45387ae32aeb02c461429ea4fdc3502d9f7e852ec63269a3",
+  "rgb_exam.py": "2dc3b387690fc1566e894d767e8258e52292aca0a0893013d4d37e2178de42ed",
+  "official.py": "8e157375b5bef031f20db2c05ed24ce9c507a11864b5296b37ec698fe80512ab",
+  "scene.py": "548f90f51d0bce6d348f6037364925e9a33c38d7e364f20a2a1ff202b52d49e8",
+  "generate.py": "95e8b7c27fc3fba7a00e7bea7aea33d18548afa656ad7a9bf1d26cac624c012f",
+  "rig.py": "9a62ae0d5e74e5e04ec754a7da7857f70ba127b426cc7a6a560b27dca4e7f62f",
+  "glyphs.py": "4bcd2e1e5205b002b80e5ac705fa48bc55a01d97c180fc99d0bcb212ece68e09"
+ },
+ "numpy": "2.6.0"
+}

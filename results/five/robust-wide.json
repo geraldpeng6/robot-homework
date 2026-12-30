@@ -1,0 +1,59 @@
+{
+ "who": "wending",
+ "paper": "wide",
+ "sha256": "1de2167cac72ecf3bd4d90009ce6eaccdeeb5fd2b9387720eed71248c8182d23",
+ "bytes": 2862,
+ "tasks": {
+  "jepa": {
+   "n": 500,
+   "successes": 500,
+   "lower95": 0.9940264484836504,
+   "median_s": 21.919,
+   "failures": []
+  },
+  "cube_turn": {
+   "n": 500,
+   "successes": 500,
+   "lower95": 0.9940264484836504,
+   "median_s": 11.328,
+   "failures": []
+  },
+  "marker_insertion": {
+   "n": 500,
+   "successes": 500,
+   "lower95": 0.9940264484836504,
+   "median_s": 9.780999999999999,
+   "failures": []
+  },
+  "airpods_insertion": {
+   "n": 500,
+   "successes": 500,
+   "lower95": 0.9940264484836504,
+   "median_s": 11.76,
+   "failures": []
+  },
+  "jepa_perturbation": {
+   "n": 500,
+   "successes": 500,
+   "lower95": 0.9940264484836504,
+   "median_s": 27.134,
+   "failures": []
+  }
+ },
+ "peak": [
+  2.7589,
+  3.1024,
+  2.8849,
+  2.7867,
+  3.5796,
+  3.7783
+ ],
+ "limit": [
+  3.141592653589793,
+  3.4033920413889422,
+  3.141592653589793,
+  3.9269908169872414,
+  3.9269908169872414,
+  3.9269908169872414
+ ]
+}
