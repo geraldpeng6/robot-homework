@@ -78,6 +78,17 @@ python push_check.py camera
 
 This check uses MuJoCo's renderer, so single camera episodes can differ from ours.
 
+## Spinning a pen
+
+`pen/play.py` (355 bytes) catches a falling pen and spins it for a minute in [Jiayi Weng's simulator](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree). On 4,096 new drops it kept the pen up for 3,890, or **95.0%**. His 365-byte program kept 3,585 of the same drops, or 87.5%. His README reports 89.2% on a different 1,024 drops.
+
+- **It spins more slowly:** 26 effective turns a minute instead of 31. The pass mark is 10.
+- **It starts from his work.** We tuned his eight hand poses by automatic search. We did not find new ones from scratch.
+- **What changed:** when the pen lands at about 139° to 180°, his program catches it only about 70% of the time. Ours holds one pose still for 31 ticks there, then starts spinning.
+- With a 10% thicker pen, ours kept 968 of 1,024 (94.5%). His thick-pen version kept 898 of the same drops.
+
+Put `play.py` in his repository and run `python unitree/eval.py play.py --seed 0 --trials 128`.
+
 ## Fixes for three other entries
 
 | Entry | What went wrong | Before | After |

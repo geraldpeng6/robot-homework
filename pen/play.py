@@ -1,0 +1,1 @@
+def play(e):x,y,z,a,b,c=e;s=-0.88<b/a<0;L=[[j/36-2 for j in b'@e]ylRhP<CRSWkJG@31B-@3"B100+4E>?5BMZMI*/<2731,0DW80;OWE-*9W1+3B?940*9=6KS`zcfbTC=<TVHKQ9+?C%//>D/G)&844edG]UE^gS]LH9HHN@50?4946?4:,/;:6*/(#(554/GD&3Ng]bZNaP6%BB-PJC&IMJO'[int(i/7+(s or 19.7*x-23*z-4.4*y+10.8*(((b+1j*a)**2)**.1).imag+10.35))%8::8]]for i in range(56)];return s*31*L[:1],L
