@@ -55,6 +55,14 @@ With the original colours it gives the same result and step count as the 2,862-b
 python check.py robust --arm .95,.95,.95 -n 20 -j 4
 ```
 
+### Table colour (not fixed yet)
+
+[Michael Hu](https://x.com/Michael_AI_Hu/status/2138638496617336880) pointed out that a program which breaks when a colour changes is tracking colour, not shape. That is right, and the table is a bigger hole than the arms. `robust.py` uses the table as its white reference, so another table colour shifts every colour it sees. With light wood, dark grey and dark green tables it passed 8 of 75 (any start angle, 5 per task and table). A fix is being tested.
+
+```bash
+python check.py robust --table .8,.66,.48 --angle 180 -n 5 -j 2 --seed 20261231   # light wood: 5/25
+```
+
 ## 981 bytes when the poses are given
 
 `five/given_poses.py` is 981 bytes (1,480 unpacked) with inverse kinematics inside. It does not look at images. [Copula Lab's simulator](https://github.com/copula-lab/intact-zero-hl) gives it the task name, object poses and goals. It passed 500/500 in all ten cells: five tasks, each from standard starts and with every loose item moved another 5 mm. Commanded joint speed stays under the PiPER limits.
