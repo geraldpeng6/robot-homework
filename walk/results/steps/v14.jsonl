@@ -1,0 +1,100 @@
+{"passed": true, "forward_m": 4.876, "max_sideways_m": 0.513, "max_yaw_deg": 3.49, "torque_ratio": 0.565, "speed_ratio": 0.366, "seed": 1000000, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.18, "max_sideways_m": 1.091, "max_yaw_deg": 9.07, "torque_ratio": 1.053, "speed_ratio": 0.395, "seed": 1000001, "walked": false, "reasons": ["torque_limit", "sideways"]}
+{"passed": false, "forward_m": 5.101, "max_sideways_m": 1.325, "max_yaw_deg": 10.72, "torque_ratio": 0.788, "speed_ratio": 0.456, "seed": 1000002, "walked": false, "reasons": ["sideways"]}
+{"passed": false, "forward_m": 4.55, "max_sideways_m": -0.479, "max_yaw_deg": -7.48, "torque_ratio": 1.337, "speed_ratio": 0.385, "seed": 1000003, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 5.149, "max_sideways_m": 0.147, "max_yaw_deg": 3.44, "torque_ratio": 0.578, "speed_ratio": 0.319, "seed": 1000004, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.942, "max_sideways_m": 0.386, "max_yaw_deg": 6.55, "torque_ratio": 0.7, "speed_ratio": 0.44, "seed": 1000005, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.028, "max_sideways_m": -0.299, "max_yaw_deg": 2.2, "torque_ratio": 0.686, "speed_ratio": 0.4, "seed": 1000006, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 5.266, "max_sideways_m": -1.725, "max_yaw_deg": -8.69, "torque_ratio": 1.786, "speed_ratio": 0.481, "seed": 1000007, "walked": false, "reasons": ["torque_limit", "sideways"]}
+{"passed": true, "forward_m": 4.856, "max_sideways_m": -0.719, "max_yaw_deg": -7.9, "torque_ratio": 0.935, "speed_ratio": 0.4, "seed": 1000008, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.762, "max_sideways_m": -1.017, "max_yaw_deg": 11.94, "torque_ratio": 1.281, "speed_ratio": 0.541, "seed": 1000009, "walked": false, "reasons": ["torque_limit", "sideways"]}
+{"passed": true, "forward_m": 5.147, "max_sideways_m": 0.1, "max_yaw_deg": 2.88, "torque_ratio": 0.643, "speed_ratio": 0.404, "seed": 1000010, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.117, "max_sideways_m": 0.782, "max_yaw_deg": -5.13, "torque_ratio": 0.561, "speed_ratio": 0.429, "seed": 1000011, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 3.227, "max_sideways_m": -0.909, "max_yaw_deg": -23.69, "torque_ratio": 1.732, "speed_ratio": 0.472, "seed": 1000012, "walked": false, "reasons": ["torque_limit", "yaw", "too_short"]}
+{"passed": true, "forward_m": 4.576, "max_sideways_m": -0.722, "max_yaw_deg": -7.92, "torque_ratio": 0.655, "speed_ratio": 0.451, "seed": 1000013, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.334, "max_sideways_m": 0.049, "max_yaw_deg": -3.48, "torque_ratio": 0.666, "speed_ratio": 0.376, "seed": 1000014, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.25, "max_sideways_m": 0.678, "max_yaw_deg": 10.82, "torque_ratio": 0.812, "speed_ratio": 0.391, "seed": 1000015, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.503, "max_sideways_m": 0.094, "max_yaw_deg": 7.2, "torque_ratio": 1.066, "speed_ratio": 0.415, "seed": 1000016, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 5.415, "max_sideways_m": 0.182, "max_yaw_deg": 6.52, "torque_ratio": 0.595, "speed_ratio": 0.376, "seed": 1000017, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.848, "max_sideways_m": -0.639, "max_yaw_deg": -13.88, "torque_ratio": 0.62, "speed_ratio": 0.372, "seed": 1000018, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.892, "max_sideways_m": 0.427, "max_yaw_deg": 7.38, "torque_ratio": 0.704, "speed_ratio": 0.355, "seed": 1000019, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.023, "max_sideways_m": 0.504, "max_yaw_deg": 3.71, "torque_ratio": 1.037, "speed_ratio": 0.428, "seed": 1000020, "walked": true, "reasons": ["torque_limit"]}
+{"passed": false, "forward_m": 5.193, "max_sideways_m": 0.144, "max_yaw_deg": -5.74, "torque_ratio": 1.434, "speed_ratio": 0.443, "seed": 1000021, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 5.187, "max_sideways_m": -0.078, "max_yaw_deg": 1.78, "torque_ratio": 0.562, "speed_ratio": 0.392, "seed": 1000022, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.913, "max_sideways_m": -0.11, "max_yaw_deg": -4.55, "torque_ratio": 0.577, "speed_ratio": 0.406, "seed": 1000023, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.079, "max_sideways_m": -0.088, "max_yaw_deg": -3.98, "torque_ratio": 0.61, "speed_ratio": 0.389, "seed": 1000024, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.914, "max_sideways_m": 0.446, "max_yaw_deg": 7.04, "torque_ratio": 1.185, "speed_ratio": 0.478, "seed": 1000025, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.886, "max_sideways_m": 0.326, "max_yaw_deg": 4.78, "torque_ratio": 0.617, "speed_ratio": 0.414, "seed": 1000026, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.298, "max_sideways_m": -0.102, "max_yaw_deg": 4.24, "torque_ratio": 0.662, "speed_ratio": 0.32, "seed": 1000027, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.151, "max_sideways_m": 0.652, "max_yaw_deg": 6.46, "torque_ratio": 0.673, "speed_ratio": 0.37, "seed": 1000028, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.606, "max_sideways_m": 0.134, "max_yaw_deg": -5.32, "torque_ratio": 1.125, "speed_ratio": 0.408, "seed": 1000029, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.748, "max_sideways_m": -0.653, "max_yaw_deg": -5.65, "torque_ratio": 0.486, "speed_ratio": 0.376, "seed": 1000030, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 3.838, "max_sideways_m": 1.08, "max_yaw_deg": 14.45, "torque_ratio": 1.119, "speed_ratio": 0.391, "seed": 1000031, "walked": false, "reasons": ["torque_limit", "sideways", "too_short"]}
+{"passed": true, "forward_m": 4.699, "max_sideways_m": 0.599, "max_yaw_deg": 6.62, "torque_ratio": 0.585, "speed_ratio": 0.434, "seed": 1000032, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.103, "max_sideways_m": -0.242, "max_yaw_deg": -10.0, "torque_ratio": 0.688, "speed_ratio": 0.387, "seed": 1000033, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.238, "max_sideways_m": 0.383, "max_yaw_deg": 7.84, "torque_ratio": 0.86, "speed_ratio": 0.42, "seed": 1000034, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.409, "max_sideways_m": 0.343, "max_yaw_deg": 3.67, "torque_ratio": 0.798, "speed_ratio": 0.422, "seed": 1000035, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.734, "max_sideways_m": -0.057, "max_yaw_deg": -3.68, "torque_ratio": 0.924, "speed_ratio": 0.437, "seed": 1000036, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 2.719, "max_sideways_m": -0.405, "max_yaw_deg": 10.01, "torque_ratio": 1.179, "speed_ratio": 0.986, "seed": 1000037, "walked": false, "reasons": ["torque_limit", "body_contact"]}
+{"passed": false, "forward_m": 4.835, "max_sideways_m": -0.364, "max_yaw_deg": -8.08, "torque_ratio": 1.034, "speed_ratio": 0.485, "seed": 1000038, "walked": true, "reasons": ["torque_limit"]}
+{"passed": false, "forward_m": 5.015, "max_sideways_m": -1.462, "max_yaw_deg": -14.9, "torque_ratio": 0.725, "speed_ratio": 0.404, "seed": 1000039, "walked": false, "reasons": ["sideways"]}
+{"passed": true, "forward_m": 5.248, "max_sideways_m": -0.297, "max_yaw_deg": -6.73, "torque_ratio": 0.623, "speed_ratio": 0.405, "seed": 1000040, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 0.0, "max_sideways_m": -0.0, "max_yaw_deg": 0.0, "torque_ratio": 0.613, "speed_ratio": 0.237, "seed": 1000041, "walked": false, "reasons": ["body_contact"]}
+{"passed": true, "forward_m": 5.027, "max_sideways_m": -0.562, "max_yaw_deg": -5.05, "torque_ratio": 0.569, "speed_ratio": 0.402, "seed": 1000042, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.575, "max_sideways_m": 0.784, "max_yaw_deg": 8.81, "torque_ratio": 0.861, "speed_ratio": 0.37, "seed": 1000043, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 5.136, "max_sideways_m": 0.085, "max_yaw_deg": 3.9, "torque_ratio": 1.094, "speed_ratio": 0.454, "seed": 1000044, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 5.06, "max_sideways_m": -0.626, "max_yaw_deg": -5.63, "torque_ratio": 0.626, "speed_ratio": 0.425, "seed": 1000045, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.903, "max_sideways_m": -0.059, "max_yaw_deg": -6.16, "torque_ratio": 0.686, "speed_ratio": 0.419, "seed": 1000046, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.967, "max_sideways_m": 0.441, "max_yaw_deg": 6.1, "torque_ratio": 0.569, "speed_ratio": 0.46, "seed": 1000047, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.09, "max_sideways_m": -0.417, "max_yaw_deg": 6.16, "torque_ratio": 0.73, "speed_ratio": 0.431, "seed": 1000048, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.797, "max_sideways_m": -0.216, "max_yaw_deg": 5.42, "torque_ratio": 0.633, "speed_ratio": 0.38, "seed": 1000049, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.908, "max_sideways_m": 0.297, "max_yaw_deg": -3.71, "torque_ratio": 0.636, "speed_ratio": 0.322, "seed": 1000050, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.37, "max_sideways_m": 0.094, "max_yaw_deg": 7.38, "torque_ratio": 0.811, "speed_ratio": 0.442, "seed": 1000051, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.16, "max_sideways_m": 0.957, "max_yaw_deg": 11.77, "torque_ratio": 0.744, "speed_ratio": 0.396, "seed": 1000052, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.033, "max_sideways_m": -0.635, "max_yaw_deg": -11.51, "torque_ratio": 0.726, "speed_ratio": 0.387, "seed": 1000053, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 5.131, "max_sideways_m": 0.05, "max_yaw_deg": -3.02, "torque_ratio": 1.022, "speed_ratio": 0.468, "seed": 1000054, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.414, "max_sideways_m": -0.29, "max_yaw_deg": -6.54, "torque_ratio": 0.562, "speed_ratio": 0.401, "seed": 1000055, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.979, "max_sideways_m": 0.596, "max_yaw_deg": -11.09, "torque_ratio": 1.565, "speed_ratio": 0.524, "seed": 1000056, "walked": true, "reasons": ["torque_limit"]}
+{"passed": false, "forward_m": 5.355, "max_sideways_m": -0.607, "max_yaw_deg": -13.88, "torque_ratio": 1.339, "speed_ratio": 0.502, "seed": 1000057, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.3, "max_sideways_m": -0.712, "max_yaw_deg": -8.8, "torque_ratio": 0.734, "speed_ratio": 0.42, "seed": 1000058, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.737, "max_sideways_m": 0.709, "max_yaw_deg": 9.65, "torque_ratio": 0.622, "speed_ratio": 0.419, "seed": 1000059, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.782, "max_sideways_m": 0.481, "max_yaw_deg": 6.61, "torque_ratio": 0.745, "speed_ratio": 0.446, "seed": 1000060, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 5.016, "max_sideways_m": 0.913, "max_yaw_deg": 7.42, "torque_ratio": 1.695, "speed_ratio": 0.506, "seed": 1000061, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.937, "max_sideways_m": 0.408, "max_yaw_deg": 5.03, "torque_ratio": 0.731, "speed_ratio": 0.482, "seed": 1000062, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.158, "max_sideways_m": 0.137, "max_yaw_deg": 9.13, "torque_ratio": 0.927, "speed_ratio": 0.374, "seed": 1000063, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 3.673, "max_sideways_m": 0.309, "max_yaw_deg": 7.41, "torque_ratio": 1.5, "speed_ratio": 0.457, "seed": 1000064, "walked": false, "reasons": ["torque_limit", "too_short"]}
+{"passed": true, "forward_m": 5.026, "max_sideways_m": 0.037, "max_yaw_deg": 3.71, "torque_ratio": 0.523, "speed_ratio": 0.406, "seed": 1000065, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.806, "max_sideways_m": 0.428, "max_yaw_deg": 8.9, "torque_ratio": 0.616, "speed_ratio": 0.408, "seed": 1000066, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.142, "max_sideways_m": 0.436, "max_yaw_deg": 7.34, "torque_ratio": 0.642, "speed_ratio": 0.378, "seed": 1000067, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.075, "max_sideways_m": 0.711, "max_yaw_deg": 7.36, "torque_ratio": 0.65, "speed_ratio": 0.4, "seed": 1000068, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.792, "max_sideways_m": 0.09, "max_yaw_deg": 5.87, "torque_ratio": 0.561, "speed_ratio": 0.372, "seed": 1000069, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.219, "max_sideways_m": 0.926, "max_yaw_deg": 10.09, "torque_ratio": 0.735, "speed_ratio": 0.478, "seed": 1000070, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.081, "max_sideways_m": 0.221, "max_yaw_deg": 6.27, "torque_ratio": 0.604, "speed_ratio": 0.443, "seed": 1000071, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.223, "max_sideways_m": 0.515, "max_yaw_deg": 5.46, "torque_ratio": 0.511, "speed_ratio": 0.402, "seed": 1000072, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.067, "max_sideways_m": -0.535, "max_yaw_deg": 6.48, "torque_ratio": 0.999, "speed_ratio": 0.423, "seed": 1000073, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.408, "max_sideways_m": -0.548, "max_yaw_deg": -8.52, "torque_ratio": 0.721, "speed_ratio": 0.363, "seed": 1000074, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.584, "max_sideways_m": -1.253, "max_yaw_deg": -10.2, "torque_ratio": 1.563, "speed_ratio": 0.509, "seed": 1000075, "walked": false, "reasons": ["torque_limit", "sideways"]}
+{"passed": false, "forward_m": 5.137, "max_sideways_m": 1.292, "max_yaw_deg": 8.12, "torque_ratio": 1.195, "speed_ratio": 0.619, "seed": 1000076, "walked": false, "reasons": ["torque_limit", "sideways"]}
+{"passed": true, "forward_m": 4.945, "max_sideways_m": 0.586, "max_yaw_deg": 5.72, "torque_ratio": 0.648, "speed_ratio": 0.432, "seed": 1000077, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.645, "max_sideways_m": 0.953, "max_yaw_deg": 9.62, "torque_ratio": 0.763, "speed_ratio": 0.427, "seed": 1000078, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 3.918, "max_sideways_m": -0.866, "max_yaw_deg": -7.37, "torque_ratio": 1.537, "speed_ratio": 0.443, "seed": 1000079, "walked": false, "reasons": ["torque_limit", "too_short"]}
+{"passed": true, "forward_m": 5.185, "max_sideways_m": -0.245, "max_yaw_deg": -2.08, "torque_ratio": 0.688, "speed_ratio": 0.405, "seed": 1000080, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.753, "max_sideways_m": 0.462, "max_yaw_deg": -3.81, "torque_ratio": 0.902, "speed_ratio": 0.455, "seed": 1000081, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.825, "max_sideways_m": -0.93, "max_yaw_deg": -12.21, "torque_ratio": 0.929, "speed_ratio": 0.466, "seed": 1000082, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.808, "max_sideways_m": -0.233, "max_yaw_deg": 2.86, "torque_ratio": 1.106, "speed_ratio": 0.435, "seed": 1000083, "walked": true, "reasons": ["torque_limit"]}
+{"passed": false, "forward_m": 4.649, "max_sideways_m": 0.681, "max_yaw_deg": 12.61, "torque_ratio": 1.445, "speed_ratio": 0.97, "seed": 1000084, "walked": true, "reasons": ["torque_limit"]}
+{"passed": false, "forward_m": 5.832, "max_sideways_m": -0.558, "max_yaw_deg": 11.61, "torque_ratio": 1.069, "speed_ratio": 0.503, "seed": 1000085, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.672, "max_sideways_m": -0.148, "max_yaw_deg": 6.84, "torque_ratio": 0.776, "speed_ratio": 0.419, "seed": 1000086, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.62, "max_sideways_m": -0.896, "max_yaw_deg": 11.17, "torque_ratio": 0.88, "speed_ratio": 0.519, "seed": 1000087, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.621, "max_sideways_m": 0.134, "max_yaw_deg": 5.82, "torque_ratio": 1.506, "speed_ratio": 0.421, "seed": 1000088, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 4.952, "max_sideways_m": -0.193, "max_yaw_deg": -3.89, "torque_ratio": 0.587, "speed_ratio": 0.374, "seed": 1000089, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 4.814, "max_sideways_m": -0.134, "max_yaw_deg": 2.27, "torque_ratio": 0.525, "speed_ratio": 0.379, "seed": 1000090, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.726, "max_sideways_m": 1.126, "max_yaw_deg": 7.37, "torque_ratio": 0.742, "speed_ratio": 0.422, "seed": 1000091, "walked": false, "reasons": ["sideways"]}
+{"passed": true, "forward_m": 4.659, "max_sideways_m": -0.976, "max_yaw_deg": -10.82, "torque_ratio": 0.648, "speed_ratio": 0.501, "seed": 1000092, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 4.833, "max_sideways_m": 0.134, "max_yaw_deg": -5.78, "torque_ratio": 1.432, "speed_ratio": 0.515, "seed": 1000093, "walked": true, "reasons": ["torque_limit"]}
+{"passed": false, "forward_m": 1.687, "max_sideways_m": -0.215, "max_yaw_deg": -16.36, "torque_ratio": 1.244, "speed_ratio": 0.555, "seed": 1000094, "walked": false, "reasons": ["torque_limit", "body_contact"]}
+{"passed": false, "forward_m": 5.12, "max_sideways_m": -0.082, "max_yaw_deg": -4.31, "torque_ratio": 1.032, "speed_ratio": 0.441, "seed": 1000095, "walked": true, "reasons": ["torque_limit"]}
+{"passed": true, "forward_m": 5.194, "max_sideways_m": 0.632, "max_yaw_deg": 7.93, "torque_ratio": 0.763, "speed_ratio": 0.448, "seed": 1000096, "walked": true, "reasons": []}
+{"passed": true, "forward_m": 5.274, "max_sideways_m": -0.683, "max_yaw_deg": 16.16, "torque_ratio": 0.692, "speed_ratio": 0.522, "seed": 1000097, "walked": true, "reasons": []}
+{"passed": false, "forward_m": 5.11, "max_sideways_m": -1.03, "max_yaw_deg": -12.22, "torque_ratio": 0.529, "speed_ratio": 0.396, "seed": 1000098, "walked": false, "reasons": ["sideways"]}
+{"passed": true, "forward_m": 5.27, "max_sideways_m": -0.038, "max_yaw_deg": -3.55, "torque_ratio": 0.616, "speed_ratio": 0.41, "seed": 1000099, "walked": true, "reasons": []}

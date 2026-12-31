@@ -1,8 +1,10 @@
-# Two-arm robot tasks without neural nets
+# Robot tasks without neural nets
 
 Homework for [Jiayi Weng's challenge](https://x.com/Trinkle23897/status/2137792253796175998): spell JEPA, turn a cube layer, put two markers in a cup, put an earbud in its case and close the lid, and spell JEPA again after a hand moves the letters. Each five-task program is one Python file that needs only NumPy. AI wrote and revised the code. At run time there is no neural network, gradient or demonstration data.
 
-中文：五个双臂任务，单个 Python 文件，只看画面，不告诉它是哪个任务。下面有成绩、没做好的地方和复考命令。
+A second part, [`walk/`](walk/README.md), makes a simulated Unitree Go2 stand up and walk.
+
+中文：五个双臂任务，单个 Python 文件，只看画面，不告诉它是哪个任务。另有一只会走的机器狗（只在仿真里，真机没试过），在 `walk/`。下面有成绩、没做好的地方和复考命令。
 
 ## Five tasks from camera images
 
@@ -105,6 +107,18 @@ This check uses MuJoCo's renderer, so single camera episodes can differ from our
 - With a 10% thicker pen, ours kept 968 of 1,024 (94.5%). His thick-pen version kept 898 of the same drops.
 
 Put `play.py` in his repository, fetch the scene with `git lfs pull -I unitree/scene.npz`, and run `python unitree/eval.py play.py --seed 0 --trials 128`.
+
+## A quadruped that walks, in simulation only
+
+[`walk/zou4.py`](walk/README.md) gets a Unitree Go2 up from lying, walks it for 10 seconds at 0.5 m/s and stops it. It reads only joint angles, joint speeds, gyro and accelerometer. **It has never run on a real robot.** If you have a Go2, start with [what to measure first](walk/MEASURE_FIRST.md).
+
+| New episodes, drawn after the program was frozen | Passed |
+| --- | ---: |
+| Stand up, walk, stop | 1,000 / 1,000 |
+| Shoved once while walking | 491 / 500 |
+| Feet that slowly creep | 229 / 300 (our target was 270) |
+
+On our own test it finished more walks than [two public neural networks](walk/NETWORKS.md): 300 of 300 against 241 for the better one. They had never seen that test, so this favours us. In Unitree's simulator the better of the two was just as good. [HISTORY.md](walk/HISTORY.md) shows how the AI got from 0 to 1,000, including what did not work.
 
 ## Fixes for three other entries
 

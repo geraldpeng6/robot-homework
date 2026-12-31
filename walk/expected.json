@@ -1,0 +1,114 @@
+{
+ "main": [
+  [
+   true,
+   4.836,
+   0.514,
+   null
+  ],
+  [
+   true,
+   4.954,
+   0.594,
+   null
+  ]
+ ],
+ "push": [
+  [
+   true,
+   4.835,
+   0.637,
+   null
+  ],
+  [
+   true,
+   4.957,
+   0.813,
+   null
+  ]
+ ],
+ "topple": [
+  [
+   true,
+   null,
+   null,
+   0.0
+  ],
+  [
+   true,
+   null,
+   null,
+   0.008
+  ]
+ ],
+ "sensor_dead": [
+  [
+   true,
+   null,
+   null,
+   0.054
+  ],
+  [
+   true,
+   null,
+   null,
+   0.066
+  ]
+ ],
+ "sensor_blink": [
+  [
+   true,
+   4.835,
+   0.519,
+   null
+  ],
+  [
+   true,
+   5.007,
+   0.602,
+   null
+  ]
+ ],
+ "slip": [
+  [
+   true,
+   4.893,
+   0.473,
+   null
+  ],
+  [
+   true,
+   5.128,
+   0.73,
+   null
+  ]
+ ],
+ "official2": [
+  [
+   true,
+   5.039,
+   0.506,
+   null
+  ],
+  [
+   true,
+   5.038,
+   0.508,
+   null
+  ]
+ ],
+ "official5": [
+  [
+   true,
+   5.016,
+   0.598,
+   null
+  ],
+  [
+   true,
+   4.979,
+   0.613,
+   null
+  ]
+ ]
+}
