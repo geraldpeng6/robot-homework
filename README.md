@@ -10,7 +10,7 @@ The programs see three 320×240 images on request. They are not told which task 
 
 | File | Bytes | Unpacked | Start range | Passed | Mean seconds per task |
 | --- | ---: | ---: | --- | ---: | --- |
-| `five/robust.py` | 2,862 | 6,571 | original, ±37° | 2,499 / 2,500 | 27.0, 21.8, 13.3, 11.0, 9.5 |
+| `five/robust.py` | 2,880 | 6,606 | original, ±37° | 2,499 / 2,500 | 27.0, 21.8, 13.3, 11.0, 9.5 |
 | | | | any angle, ±180° | 2,500 / 2,500 | 27.1, 21.9, 12.7, 11.9, 9.8 |
 | | | | ±180° and 5 mm wider | 2,500 / 2,500 | 27.3, 21.8, 12.8, 11.9, 9.8 |
 | `five/small.py` | 1,827 | 3,711 | original, ±37° | 2,500 / 2,500 | 42.7, 35.1, 17.4, 15.2, 13.6 |
@@ -35,6 +35,23 @@ python check.py small -n 20 -j 4
 ```
 
 `check.py` downloads his repository at a fixed commit and draws new seeds. For wider starts it applies [a patch that only changes the start ranges](patches/brian-wider-range.patch).
+
+### Arm colour
+
+[Brian asked](https://x.com/brianmuen/status/2138530462100308079) what happens when the arms change colour. The first version of `robust.py` (2,862 bytes) dropped to 8 out of 100 on the earbud task with white arms. It looked for bright pixels in the wrist photo and took the white fingertips for the earbud. With red, yellow or green arms it failed all 120 letters episodes, because it took the coloured fingers for letters.
+
+The 2,880-byte version ignores the two corners of the photo that the fingers fill. The results below use new seeds and the original start range (±37°).
+
+| Arm colour | Passed |
+| --- | ---: |
+| White | 500 / 500 (100 per task) |
+| Red, yellow, green, blue, light grey, black | 600 / 600 (20 per task and colour) |
+
+With the original colours it gives the same result and step count as the 2,862-byte version on all 7,500 recorded episodes, so the table above still holds. `small.py` is unchanged and still fails the earbud task with white arms (6/100), and so does Brian's program (0/100). Every episode is in `results/arm-colour/`. The files in `results/five/robust-*` were recorded with the 2,862-byte version.
+
+```bash
+python check.py robust --arm .95,.95,.95 -n 20 -j 4
+```
 
 ## 981 bytes when the poses are given
 

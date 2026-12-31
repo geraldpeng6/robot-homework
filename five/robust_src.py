@@ -86,6 +86,8 @@ def policy():
     y,x=np.indices((240,320))
     view=(y>65)&(abs(x-160)<140)
     X=x-159.5; Y=119.5-y
+    # The open fingers fill both lower corners of a wrist photo. Ignore them there, whatever their colour.
+    clear=(y<179)|(abs(X)<70)
     def table(z):
         return (650-z)*(1.414214*X+1j*(304.64+Y))/(304.64-Y)-420j
     def wrist(i,p,z):
@@ -110,7 +112,7 @@ def policy():
         if ((w[(y<170)&(R>140)].mean()-hole)/lid).real<0:lid=-lid
         yield from move(1,park[1])
         w,(R,G,B)=yield from wrist(0,head,6)
-        center,u=end(w[R>120],7)
+        center,u=end(w[clear&(R>120)],7)
         yield from pick(0,center-u*24,7.9,angle(u)+H,10)
         yield from move(0,ik(0,-125-35j,97,3,0))
         t=exp(.25j);p=15-25j
@@ -133,7 +135,7 @@ def policy():
         p=table(57.9)[view&A].mean()
         i=int(p.real>0)
         w,(R,G,B)=yield from wrist(i,p+14j,57.9)
-        pts=w[(G>116)&(B<60)&(R>130)]
+        pts=w[clear&(G>116)&(B<60)&(R>130)]
         p=pts.mean()
         a=axis(pts,4)+pi/4
         yield from move(i,park[i])
@@ -224,7 +226,7 @@ def policy():
             yield from wait(23)
             im=(yield i+1).transpose(2,0,1)
             w=p-12j+(X+1j*Y)*181.8/246.04
-            pts=w[colors(*(im/np.median(im,axis=(1,2))[:,None,None]))[k]]
+            pts=w[clear&colors(*(im/np.median(im,axis=(1,2))[:,None,None]))[k]]
             a=axis(pts)-[.947,H,.916,H][k]
             if cos(3*(axis(pts,3)-a)-[-2.546,pi,.329,-H][k])<0:a+=pi
             offset=[25+13j,3,-25-26j,22.7-29j][k]
