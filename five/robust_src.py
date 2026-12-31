@@ -46,8 +46,27 @@ def end(pts,r):
     return p+u*(((pts-p)/u).real.max()-r),u
 
 
-def colors(r,g,b):
-    return b-g>.29, (g-b>.21)&(g-r>.26), r-g>.43, (r-b>.39)&(g-r>-.27)
+Y,X=np.indices((240,320))
+view=(Y>65)&(abs(X-160)<140)
+X=X-159.5; Y=119.5-Y
+
+
+def see(im):
+    # The table is whatever colour fills most of the picture; everything else is an object.
+    im=im/1.
+    m=abs(im-np.median(im[view],axis=0)).max(2)>.1*im.max()
+    r,g,b=(im/(im.max(2)[...,None]+1)).transpose(2,0,1)
+    # Blue, green, red, yellow, the visitor's sleeve. Hue only, so brightness does not matter.
+    # Whiteness, relative to the whitest object.
+    q=im[:,:,1:].min(2)
+    c=array([b-g>.3,(g-b>.33)&(g-r>.33),r-g>.43,(r-b>.5)&(g-r>-.3),b-r>.35])
+    # Outlines mix the colours of object and table. Shrink and regrow each mask to lose anything that thin.
+    return m, m&~shrink(~shrink(m&c)), q/q[m].max(), r, g, b
+
+
+def shrink(m):
+    for a in 1,2:m=m&np.roll(m,1,a)&np.roll(m,-1,a)
+    return m
 
 
 def policy():
@@ -81,13 +100,11 @@ def policy():
         yield from grip(i,0)
         yield from move(i,ik(i,p,60,a,0),85)
     def head():
-        im=yield 0
-        return (im/np.median(im,axis=(0,1))).transpose(2,0,1)
-    y,x=np.indices((240,320))
-    view=(y>65)&(abs(x-160)<140)
-    X=x-159.5; Y=119.5-y
+        m,c,*rest=see((yield 0))
+        c&=view
+        return m&view,c[:4],c[4,:90].any(),*rest
     # The open fingers fill both lower corners of a wrist photo. Ignore them there, whatever their colour.
-    clear=(y<179)|(abs(X)<70)
+    clear=(Y>-59.5)|(abs(X)<70)
     def table(z):
         return (650-z)*(1.414214*X+1j*(304.64+Y))/(304.64-Y)-420j
     def wrist(i,p,z):
@@ -95,24 +112,24 @@ def policy():
         im=yield i+1
         D=Y/246.04
         w=p+(187-z)*(X/246.04+1j*(.978148*D-.207912))/(.978148+.207912*D)
-        return w, im.transpose(2,0,1)
+        return w, see(im)
     yield from wait(60)
-    r,g,b=yield from head()
-    J,E,P,A=colors(r,g,b)
-    if (r>3).any():
+    m,(J,E,P,A),_,white,r,g,b=yield from head()
+    if not (J|E|P|A).any():
         # Earbud
-        head=table(7)[view&(r>3)&(X<0)].mean()
-        case=table(32)[view&(r>3)&(X>0)].mean()
-        w,(R,G,B)=yield from wrist(1,case,30)
-        holes=w[(abs(w-case)<33)&(R<45)&(B<52)]
+        m&=white>.55
+        left=table(7)[m&(X<0)].mean()
+        case=table(32)[m&(X>0)].mean()
+        w,(m,_,white,*_)=yield from wrist(1,case,30)
+        holes=w[m&(abs(w-case)<33)&(white<.25)]
         hole=holes[abs(holes-holes.mean())<10].mean()
-        dock=w[(y<170)&(R>50)&(B<R*1.6)]
+        dock=w[(Y>-50)&m]
         yaw=axis(dock)
         lid=1j*exp(1j*yaw)
-        if ((w[(y<170)&(R>140)].mean()-hole)/lid).real<0:lid=-lid
+        if ((w[(Y>-50)&m&(white>.7)].mean()-hole)/lid).real<0:lid=-lid
         yield from move(1,park[1])
-        w,(R,G,B)=yield from wrist(0,head,6)
-        center,u=end(w[clear&(R>120)],7)
+        w,(m,_,white,*_)=yield from wrist(0,left,6)
+        center,u=end(w[clear&m&(white>.6)],7)
         yield from pick(0,center-u*24,7.9,angle(u)+H,10)
         yield from move(0,ik(0,-125-35j,97,3,0))
         t=exp(.25j);p=15-25j
@@ -130,18 +147,18 @@ def policy():
         for f,z in [(45,83),(40,62),(6,62),(-6,54)]:
             yield from move(1,ik(1,hole+lid*f,z,angle(lid)+pi*(lid.imag<0),0))
         yield from move(1,park[1])
-    elif (view&A).any() and not (view&(abs(X)>55)&(J|P|A|E)).any():
+    elif A.any() and not ((abs(X)>55)&(J|P|A|E)).any():
         # Cube. Pick the fixed layers, then hold the axle inclined towards the right arm.
-        p=table(57.9)[view&A].mean()
+        p=table(57.9)[A].mean()
         i=int(p.real>0)
-        w,(R,G,B)=yield from wrist(i,p+14j,57.9)
-        pts=w[clear&(G>116)&(B<60)&(R>130)]
+        w,(_,c,*_)=yield from wrist(i,p+14j,57.9)
+        pts=w[clear&c[3]]
         p=pts.mean()
         a=axis(pts,4)+pi/4
         yield from move(i,park[i])
-        face=[(r-g>.5)&(g<.27),J,(r-g>.34)&(g>.31)&(b<.23),E]
-        k=np.argmax([(view&m&~A).sum() for m in face])
-        a+=H*round((angle(table(28)[view&face[k]&~A].mean()-p)-a)/H-k)
+        face=[P&(g<.24),J,P&(g>.24),E]
+        k=np.argmax([m.sum() for m in face])
+        a+=H*round((angle(table(28)[face[k]].mean()-p)-a)/H-k)
         c=p-14j*exp(1j*a)
         # Transfer distant cubes with the right gripper, within the left arm's upright reach.
         original=c
@@ -190,13 +207,13 @@ def policy():
         yield from move(0,lift)
         yield from move(0,park[0])
         if original!=c:yield from transfer(c,original)
-    elif not (view&J).any():
+    elif not J.any():
         # Markers
-        rim=table(88)[view&(r<.75)&(g-r>.16)&(Y>4)]
+        rim=table(88)[m&(g-r>.16)&(g>b)&(Y>4)]
         cup=rim.real.mean()+1j*(rim.imag.max()-34)
         for i in range(2):
             side=1-2*i
-            pts=table(9)[view&(-X*side>32)&(y>135)&(g<.55)]
+            pts=table(9)[m&(-X*side>32)&(Y<-15.5)&(white<.2)]
             p,u=end(pts,65)
             yield from pick(i,p,8,angle(u)+H,16)
             t=exp(1j*(H-side*.54))
@@ -212,21 +229,20 @@ def policy():
             yield from move(i,ik(i,(2*i-1)*140+45j,96,pi,35))
         for i in range(2):yield from move(i,park[i])
         for _ in range(10):
-            r,g,b=yield from head()
-            if (b-r)[:90].max()>.22:
+            _,masks,hand,*_=yield from head()
+            if hand:
                 yield from wait(450)
                 continue
-            masks=colors(r,g,b)
             for k in 1,0,2,3:
-                points=table(6)[view&masks[k]]
+                points=table(6)[masks[k]]
                 if points.mean().imag>0:break
             else:break
             p=points.mean();i=int(p.real>0)
             yield from move(i,ik(i,p-52.68j,87,pi,35,V(.207912j,-.978148)))
             yield from wait(23)
-            im=(yield i+1).transpose(2,0,1)
+            im=yield i+1
             w=p-12j+(X+1j*Y)*181.8/246.04
-            pts=w[clear&colors(*(im/np.median(im,axis=(1,2))[:,None,None]))[k]]
+            pts=w[clear&see(im)[1][k]]
             a=axis(pts)-[.947,H,.916,H][k]
             if cos(3*(axis(pts,3)-a)-[-2.546,pi,.329,-H][k])<0:a+=pi
             offset=[25+13j,3,-25-26j,22.7-29j][k]

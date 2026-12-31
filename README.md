@@ -12,13 +12,14 @@ The programs see three 320×240 images on request. They are not told which task 
 
 | File | Bytes | Unpacked | Start range | Passed | Mean seconds per task |
 | --- | ---: | ---: | --- | ---: | --- |
-| `five/robust.py` | 2,880 | 6,606 | original, ±37° | 2,499 / 2,500 | 27.0, 21.8, 13.3, 11.0, 9.5 |
-| | | | any angle, ±180° | 2,500 / 2,500 | 27.1, 21.9, 12.7, 11.9, 9.8 |
-| | | | ±180° and 5 mm wider | 2,500 / 2,500 | 27.3, 21.8, 12.8, 11.9, 9.8 |
+| `five/robust.py` | 2,974 | 6,696 | original, ±37° | 2,500 / 2,500 | 27.0, 21.8, 13.3, 11.0, 9.5 |
+| | | | any angle, ±180° | 2,500 / 2,500 | 27.2, 21.9, 12.6, 11.9, 9.8 |
+| | | | ±180° and 5 mm wider | 2,500 / 2,500 | 27.2, 21.9, 12.6, 11.9, 9.8 |
+| | | | ±180°, [random colours and light](#colours-and-light) | 998 / 1,000 | 27.2, 21.6, 13.0, 11.9, 9.9 |
 | `five/small.py` | 1,827 | 3,711 | original, ±37° | 2,500 / 2,500 | 42.7, 35.1, 17.4, 15.2, 13.6 |
 | [Brian Muen's](https://github.com/brian-muen/2265), same episodes | 2,265 | 4,050 | original, ±37° | 2,499 / 2,500 | 33.3, 26.1, 14.6, 14.0, 12.7 |
 
-The last column lists disturbed letters, letters, cube, earbud, markers. Every row has 500 episodes per task. 500/500 means at least 99.40% with 95% confidence, and 499/500 means at least 99.05%. The files were frozen before the seeds were drawn. Every episode is in [`results/five`](results/five).
+The last column lists disturbed letters, letters, cube, earbud, markers. Rows out of 2,500 have 500 episodes per task, the last `robust.py` row has 200. 500/500 means at least 99.40% with 95% confidence, and 499/500 means at least 99.05%. The files were frozen before the seeds were drawn, except that this version of `robust.py` came after the ±37° seeds, which it reruns to share episodes with the other two programs. On 2,500 new ±37° episodes it also passed all. Every episode is in [`results/five`](results/five) and [`results/looks`](results/looks).
 
 Read the comparison with these in mind:
 
@@ -38,30 +39,37 @@ python check.py small -n 20 -j 4
 
 `check.py` downloads his repository at a fixed commit and draws new seeds. For wider starts it applies [a patch that only changes the start ranges](patches/brian-wider-range.patch).
 
-### Arm colour
+### Colours and light
 
-[Brian asked](https://x.com/brianmuen/status/2138530462100308079) what happens when the arms change colour. The first version of `robust.py` (2,862 bytes) dropped to 8 out of 100 on the earbud task with white arms. It looked for bright pixels in the wrist photo and took the white fingertips for the earbud. With red, yellow or green arms it failed all 120 letters episodes, because it took the coloured fingers for letters.
+Two people on X found the weak side of this program, one colour at a time.
 
-The 2,880-byte version ignores the two corners of the photo that the fingers fill. The results below use new seeds and the original start range (±37°).
+1. [Brian asked](https://x.com/brianmuen/status/2138530462100308079) about other arm colours. The first version (2,862 bytes) took white fingertips for the earbud and red ones for letters. We told it to ignore the corners of the photo that the fingers fill.
+2. [Michael Hu](https://x.com/Michael_AI_Hu/status/2138638496617336880) said that a program which breaks when a colour changes is tracking colour, not shape. That was right. The second version (2,880 bytes) used the table as its white reference. On light wood, dark grey and dark green tables it passed 8 of 75.
 
-| Arm colour | Passed |
-| --- | ---: |
-| White | 500 / 500 (100 per task) |
-| Red, yellow, green, blue, light grey, black | 600 / 600 (20 per task and colour) |
+The current version no longer assumes what colour the table is. The colour that fills most of the picture is the table, and whatever differs from it is an object. It tells objects apart by hue alone, measures brightness against the whitest object in view, and drops thin outlines where two colours blend. It also stopped looking for the visitor's sleeve on the wall. Before that, some wall colours made it wait for a hand that was not there.
 
-With the original colours it gives the same result and step count as the 2,862-byte version on all 7,500 recorded episodes, so the table above still holds. `small.py` is unchanged and still fails the earbud task with white arms (6/100), and so does Brian's program (0/100). Every episode is in `results/arm-colour/`. The files in `results/five/robust-*` were recorded with the 2,862-byte version.
+| New look in every episode, any start angle | 2,880 bytes | 2,974 bytes |
+| --- | ---: | ---: |
+| Random table colour | 219 / 1,000 | 1,000 / 1,000 |
+| Random table, walls and arms, lamp at 50% to 140% | not run | 998 / 1,000 |
+| The same 75 episodes on wood, grey and green tables | 8 / 75 | 75 / 75 |
+| White arms; six other arm colours (±37°) | 500 / 500; 600 / 600 | 500 / 500; 600 / 600 |
+
+What it still cannot do:
+
+- **It still knows objects by colour.** A yellow A on a yellow table is the one thing that failed, twice in 1,000. We drew only table colours that differ from every object in the task by at least 0.15 in one RGB channel (0 to 1).
+- **Tables are one plain colour.** Wood grain, patterns and clutter are untested.
+- **The objects keep their own colours.** We did not repaint the letters, cube, markers or earbud.
+
+`small.py` is unchanged. It fails the earbud task with white arms (6/100), and so does Brian's program (0/100). Neither was tested on other tables. Our first exam of this version was void: the packing step gave two variables one name, so markers failed every time. We fixed the packer, made it compare packed and readable code, and drew new seeds.
 
 ```bash
-python check.py robust --arm .95,.95,.95 -n 20 -j 4
+python check.py robust --angle 180 --looks all -n 20 -j 4    # a new look every episode
+python check.py robust --plan results/looks/all.plan -j 4    # replay the recorded 1,000
+python check.py robust --table .8,.66,.48 --angle 180 -n 5 -j 2 --seed 20261231   # light wood, 5 of the 75 per task
 ```
 
-### Table colour (not fixed yet)
-
-[Michael Hu](https://x.com/Michael_AI_Hu/status/2138638496617336880) pointed out that a program which breaks when a colour changes is tracking colour, not shape. That is right, and the table is a bigger hole than the arms. `robust.py` uses the table as its white reference, so another table colour shifts every colour it sees. With light wood, dark grey and dark green tables it passed 8 of 75 (any start angle, 5 per task and table). A fix is being tested.
-
-```bash
-python check.py robust --table .8,.66,.48 --angle 180 -n 5 -j 2 --seed 20261231   # light wood: 5/25
-```
+Episodes are in `results/looks/`. `results/arm-colour/` and `results/five/robust-*` hold the runs of the two older versions.
 
 ## 981 bytes when the poses are given
 
