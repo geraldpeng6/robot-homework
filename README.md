@@ -87,7 +87,7 @@ This check uses MuJoCo's renderer, so single camera episodes can differ from our
 - **What changed:** when the pen lands at about 139° to 180°, his program catches it only about 70% of the time. Ours holds one pose still for 31 ticks there, then starts spinning.
 - With a 10% thicker pen, ours kept 968 of 1,024 (94.5%). His thick-pen version kept 898 of the same drops.
 
-Put `play.py` in his repository and run `python unitree/eval.py play.py --seed 0 --trials 128`.
+Put `play.py` in his repository, fetch the scene with `git lfs pull -I unitree/scene.npz`, and run `python unitree/eval.py play.py --seed 0 --trials 128`.
 
 ## Fixes for three other entries
 
