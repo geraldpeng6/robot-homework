@@ -1,14 +1,31 @@
 # Robot tasks without neural nets
 
-Homework for [Jiayi Weng's challenge](https://x.com/Trinkle23897/status/2137792253796175998): spell JEPA, turn a cube layer, put two markers in a cup, put an earbud in its case and close the lid, and spell JEPA again after a hand moves the letters. Each five-task program is one Python file that needs only NumPy. AI wrote and revised the code. At run time there is no neural network, gradient or demonstration data.
+One 2,974-byte Python file looks through three cameras and does five jobs with two robot arms: spell JEPA, turn a cube layer, put two markers in a cup, put an earbud in its case and close the lid, and spell JEPA again after a hand moves the letters. It needs only NumPy. At run time there is no neural network, gradient or demonstration data.
 
-A second part, [`walk/`](walk/README.md), makes a simulated Unitree Go2 stand up and walk.
+![Twelve simulated episodes side by side on differently coloured tables, with differently coloured arms, all ending in "pass"](media/first-12.gif)
+
+The first 12 of the 1,000 episodes in the [random colours and light exam](#colours-and-light), in order, at 2× speed. The program is not told which job it is doing. It passed 998 of the 1,000. All of this is simulation; nothing here has run on a real arm. Drawn with [Brian Muen's replay viewer](https://github.com/brian-muen/2265), which leaves out the walls and has its own lights and camera angles. These are not the pictures the program sees.
+
+```bash
+git clone https://github.com/geraldpeng6/robot-homework && cd robot-homework
+pip install numpy mujoco==4.2.0
+python check.py robust --angle 180 --extra 5 -n 4 -j 4   # 20 new episodes, under a minute, tested on Linux
+```
+
+This is homework for [Jiayi Weng's challenge](https://x.com/Trinkle23897/status/2137792253796175998). AI wrote and revised the code.
+
+| Also here | |
+| --- | --- |
+| [A 1,827-byte version](#five-tasks-from-camera-images) | Slower, original start range only |
+| [Objects pushed while it works](#the-same-tasks-while-objects-are-pushed) | Against an 11-million-parameter network on the same 2,400 cases |
+| [A spinning pen](#spinning-a-pen) | 355 bytes |
+| [A walking robot dog](#a-quadruped-that-walks-in-simulation-only) | A simulated Unitree Go2, in [`walk/`](walk/README.md) |
 
 中文：五个双臂任务，单个 Python 文件，只看画面，不告诉它是哪个任务。另有一只会走的机器狗（只在仿真里，真机没试过），在 `walk/`。下面有成绩、没做好的地方和复考命令。
 
 ## Five tasks from camera images
 
-The programs see three 320×240 images on request. They are not told which task is running.
+Each program is one file. It sees three 320×240 images on request and is not told which task is running.
 
 | File | Bytes | Unpacked | Start range | Passed | Mean seconds per task |
 | --- | ---: | ---: | --- | ---: | --- |
@@ -66,10 +83,10 @@ What it still cannot do:
 ```bash
 python check.py robust --angle 180 --looks all -n 20 -j 4    # a new look every episode
 python check.py robust --plan results/looks/all.plan -j 4    # replay the recorded 1,000
-python check.py robust --table .8,.66,.48 --angle 180 -n 5 -j 2 --seed 20261231   # light wood, 5 of the 75 per task
+python check.py robust --table .8,.66,.48 --angle 180 -n 5 -j 2 --seed 20261231   # light wood, 25 of the 75
 ```
 
-Episodes are in `results/looks/`. `results/arm-colour/` and `results/five/robust-*` hold the runs of the two older versions.
+Episodes are in `results/looks/`, except the 75 on wood, grey and green tables. The last command reruns the wood ones; for grey and green, set `--table` to `.25,.26,.28` and `.12,.35,.22`. `results/arm-colour/` and `results/five/robust-*` hold the runs of the two older versions.
 
 ## 981 bytes when the poses are given
 
@@ -151,6 +168,6 @@ On 2,500 new episodes zhao's program went from 2,497 to 2,500, which is too clos
 ## Files
 
 - `five/*_src.py`, `push/*_src.py`: the unpacked programs. `robust_src.py` has longer names and comments.
-- `results/`: every episode, including failures, and the sealed seed lists.
+- `results/`: every exam episode, including failures, and the sealed seed lists. Not there: quick trials, the voided exam, the 75 episodes on wood, grey and green tables, and our runs of the three repaired entries.
 
 Thanks to Jiayi Weng for the challenge, Brian Muen for the simulator and the cube and camera geometry ideas, [Yipeng Gao](https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa) for letter-shape ideas, Copula Lab and [PzMNo1](https://github.com/PzMNo1/solved-jepa-4plus1-hl) for the pose-input interface and arm constants ([MIT notices](five/THIRD_PARTY.txt)), shuai for the CPU runner and grasp ideas ([MIT notice](push/LICENSE.shuai)), and rippuzzle for 11M-ACT. Their code is not copied here. MIT licence.

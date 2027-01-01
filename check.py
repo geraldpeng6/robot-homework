@@ -15,7 +15,8 @@ Needs numpy, mujoco 4.2 and git. A random master seed is drawn unless you pass -
 import argparse, hashlib, json, math, os, random, re, runpy, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-os.environ.setdefault('MUJOCO_GL', 'egl'); os.environ.setdefault('OMP_NUM_THREADS', '1')
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+if sys.platform == 'linux': os.environ.setdefault('MUJOCO_GL', 'egl')   # MuJoCo refuses to start with egl elsewhere
 HERE = Path(__file__).resolve().parent; SIM = HERE/'_sim/brian'; COMMIT = 'b1e4271737ced929d0bee74a064f362596ab4372'
 
 def fetch():

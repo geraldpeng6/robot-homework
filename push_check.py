@@ -12,7 +12,8 @@ import argparse, json, os, runpy, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
-os.environ.setdefault('MUJOCO_GL', 'egl'); os.environ.setdefault('OMP_NUM_THREADS', '1')
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+if sys.platform == 'linux': os.environ.setdefault('MUJOCO_GL', 'egl')   # MuJoCo refuses to start with egl elsewhere
 HERE = Path(__file__).resolve().parent; SIM = HERE/'_sim'
 REPOS = {'11mact': ('https://github.com/rippuzzle/11M-ACT', '8533bf30343477ed0408229fa8af19685395bbd8'),
          'shuai': ('https://github.com/koriyoshi2041/heuristic-learning-experiments', '1eee18e784b768a96a762386da5f245502f4fa72')}
