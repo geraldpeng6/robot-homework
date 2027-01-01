@@ -57,8 +57,8 @@ The current version no longer assumes what colour the table is. The colour that 
 
 What it still cannot do:
 
-- **It still knows objects by colour.** A yellow A on a yellow table is the one thing that failed, twice in 1,000. We drew only table colours that differ from every object in the task by at least 0.15 in one RGB channel (0 to 1).
-- **Tables are one plain colour.** Wood grain, patterns and clutter are untested.
+- **It still knows objects by colour.** A yellow A on a yellow table is the one thing that failed, twice in 1,000. We drew only table colours that differ from every object in the task by at least 0.15 in one RGB channel (0 to 1). In a quick trial with the table painted almost the same colour as one of the objects it passed 14 of 40. Michael Hu suggests adding texture or edges for this; we have not tried it.
+- **The table has to be close to one plain colour**, because the program takes the most common colour as the table. In quick trials on a checkerboard of 4 cm squares it passed 40 of 40 when the two shades differ by 10%, 28 of 40 at 20% and 13 of 40 at 40%. Real wood grain and clutter are untested. These quick trials are not in `results/`.
 - **The objects keep their own colours.** We did not repaint the letters, cube, markers or earbud.
 
 `small.py` is unchanged. It fails the earbud task with white arms (6/100), and so does Brian's program (0/100). Neither was tested on other tables. Our first exam of this version was void: the packing step gave two variables one name, so markers failed every time. We fixed the packer, made it compare packed and readable code, and drew new seeds.
